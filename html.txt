@@ -1,0 +1,64 @@
+import React, { useState } from "react";
+import "./App.css"; // optional CSS file
+
+const products = [
+  {
+    id: 1,
+    name: "Wireless Mouse",
+    price: "₹799",
+    shortDesc: "Ergonomic design, 2.4GHz wireless",
+    image: "https://via.placeholder.com/150",
+    fullDesc: "This wireless mouse offers ergonomic comfort, long battery life, and smooth tracking on all surfaces."
+  },
+  {
+    id: 2,
+    name: "Mechanical Keyboard",
+    price: "₹2499",
+    shortDesc: "RGB lights, Blue Switches",
+    image: "https://via.placeholder.com/150",
+    fullDesc: "A full-size mechanical keyboard with RGB lighting, durable switches, and anti-ghosting keys."
+  },
+ 
+
+];
+
+function App() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const openPopup = (product) => {
+    setSelectedProduct(product);
+  };
+
+  const closePopup = () => {
+    setSelectedProduct(null);
+  };
+
+  return (
+    <div className="app-container">
+      <h2>KL University Store</h2>
+      <div className="product-list">
+        {products.map((p) => (
+          <div key={p.id} className="product-card" onClick={() => openPopup(p)}>
+            <h3>{p.name}</h3>
+            <p>{p.price}</p>
+            <p>{p.shortDesc}</p>
+          </div>
+        ))}
+      </div>
+
+      {selectedProduct && (
+        <div className="popup-overlay">
+          <div className="popup-content">
+            <button className="close-btn" onClick={closePopup}>✖</button>
+            <img src={selectedProduct.image} alt={selectedProduct.name} />
+            <h2>{selectedProduct.name}</h2>
+            <p><strong>Price:</strong> {selectedProduct.price}</p>
+            <p>{selectedProduct.fullDesc}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
